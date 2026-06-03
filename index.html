@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Financiera Personal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__contenedor">
+      <div class="header__marca">
+        <span class="header__logo" aria-hidden="true">◈</span>
+        <div>
+          <h1 class="header__titulo">Calculadora Financiera</h1>
+          <p class="header__subtitulo">Gestiona tus finanzas personales de forma sencilla</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Resumen financiero -->
+    <section class="resumen" aria-label="Resumen financiero">
+
+      <div class="resumen__tarjeta resumen__tarjeta--ingresos">
+        <div class="resumen__info">
+          <p class="resumen__etiqueta">Ingresos totales</p>
+          <p class="resumen__importe" id="total-ingresos">0,00 €</p>
+        </div>
+        <span class="resumen__icono" aria-hidden="true">↑</span>
+      </div>
+
+      <div class="resumen__tarjeta resumen__tarjeta--gastos">
+        <div class="resumen__info">
+          <p class="resumen__etiqueta">Gastos totales</p>
+          <p class="resumen__importe" id="total-gastos">0,00 €</p>
+        </div>
+        <span class="resumen__icono" aria-hidden="true">↓</span>
+      </div>
+
+      <div class="resumen__tarjeta resumen__tarjeta--balance">
+        <div class="resumen__info">
+          <p class="resumen__etiqueta">Balance total</p>
+          <p class="resumen__importe" id="balance">0,00 €</p>
+        </div>
+        <span class="resumen__icono" aria-hidden="true">⇌</span>
+      </div>
+
+      <div class="resumen__tarjeta resumen__tarjeta--ahorro">
+        <div class="resumen__info">
+          <p class="resumen__etiqueta">Ahorro mensual</p>
+          <p class="resumen__importe" id="ahorro-mensual">0,00 €</p>
+          <p class="resumen__nota" id="ahorro-nota"></p>
+        </div>
+        <span class="resumen__icono" aria-hidden="true">◆</span>
+      </div>
+
+    </section>
+
+    <!-- Formulario añadir transacción -->
+    <section class="seccion-formulario" aria-label="Añadir transacción">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo">Nueva transacción</h2>
+      </div>
+      <div class="seccion__cuerpo">
+        <form class="formulario" id="form-transaccion" novalidate>
+          <div class="formulario__campos">
+
+            <div class="formulario__grupo">
+              <label class="formulario__label" for="tipo">Tipo</label>
+              <select class="formulario__campo" id="tipo" name="tipo">
+                <option value="">Selecciona un tipo</option>
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+              </select>
+              <span class="formulario__error" id="error-tipo" role="alert"></span>
+            </div>
+
+            <div class="formulario__grupo">
+              <label class="formulario__label" for="descripcion">Descripción</label>
+              <input
+                class="formulario__campo"
+                type="text"
+                id="descripcion"
+                name="descripcion"
+                placeholder="Ej: Salario, Alquiler, Supermercado..."
+                maxlength="60"
+              >
+              <span class="formulario__error" id="error-descripcion" role="alert"></span>
+            </div>
+
+            <div class="formulario__grupo">
+              <label class="formulario__label" for="importe">Importe (€)</label>
+              <input
+                class="formulario__campo"
+                type="number"
+                id="importe"
+                name="importe"
+                placeholder="0,00"
+                min="0.01"
+                step="0.01"
+              >
+              <span class="formulario__error" id="error-importe" role="alert"></span>
+            </div>
+
+          </div>
+          <div class="formulario__pie">
+            <button class="btn btn--primario" type="submit">Añadir transacción</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Historial de transacciones -->
+    <section class="seccion-lista" aria-label="Historial de transacciones">
+      <div class="seccion__cabecera seccion__cabecera--flex">
+        <h2 class="seccion__titulo">Movimientos</h2>
+        <button class="btn btn--peligro btn--sm" id="btn-reset" type="button">Reiniciar datos</button>
+      </div>
+      <div class="seccion__cuerpo seccion__cuerpo--tabla">
+
+        <div class="tabla-wrapper" id="tabla-wrapper">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th class="tabla__th" scope="col">Tipo</th>
+                <th class="tabla__th" scope="col">Descripción</th>
+                <th class="tabla__th tabla__th--centro" scope="col">Fecha</th>
+                <th class="tabla__th tabla__th--derecha" scope="col">Importe</th>
+                <th class="tabla__th tabla__th--centro" scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="lista-transacciones" aria-live="polite"></tbody>
+          </table>
+        </div>
+
+        <p class="tabla__vacia" id="mensaje-vacio">
+          No hay transacciones registradas aún. Añade tu primer ingreso o gasto.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer__texto">Calculadora Financiera Personal &mdash; Los datos se guardan en tu navegador</p>
+  </footer>
+
+  <!-- Modal de confirmación de reset -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal">
+      <div class="modal__icono" aria-hidden="true">!</div>
+      <h3 class="modal__titulo" id="modal-titulo">¿Reiniciar todos los datos?</h3>
+      <p class="modal__texto">Esta acción eliminará todas las transacciones registradas. No se puede deshacer.</p>
+      <div class="modal__acciones">
+        <button class="btn btn--secundario" id="btn-cancelar-reset" type="button">Cancelar</button>
+        <button class="btn btn--peligro" id="btn-confirmar-reset" type="button">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
